@@ -64,7 +64,7 @@ li{scroll-margin-top:calc(100vw*9/16)}
 <li data-t="55.3"><div class="n">7<button type="button" aria-label="לראות את שלב 7 בסרטון"></button></div><h3>משהו לא תקין?<b>שימו לב</b></h3><p>משהו לא תקין? עוצרים, ואומרים מיד למפקד. קרני האור בצדדים עוצרות את המכונה כשיד נכנסת. אסור לעקוף אותן, בשום מצב.</p></li>
 <li data-t="66.0"><div class="n">8<button type="button" aria-label="לראות את שלב 8 בסרטון"></button></div><h3>סיום<b>שימו לב</b></h3><p>סיימתם? את הגיליוטינה הגדולה מכבים בלחיצה על כפתור. את הקטנה לא צריך לכבות. וזכרו: הלהב חד גם כשהמכונה לא עובדת. להב מחליף רק מי שהוסמך לכך.</p></li>
 </ol></main>
-<footer>הדרכה כללית. יש להשלים לפי המדריך של הדגם שלכם<br><span id="kept" role="status"></span></footer>
+<footer>הדרכה כללית. יש להשלים לפי המדריך של הדגם שלכם<br>© 2026 ערן. כל הזכויות שמורות.<br><span id="kept" role="status"></span></footer>
 <script>{
 document.body.classList.remove('js-off');
 const v=document.querySelector('video'),steps=[...document.querySelectorAll('li')];
@@ -85,6 +85,8 @@ steps.forEach((s,i)=>s.addEventListener('click',()=>{
 if('serviceWorker' in navigator){
   const kept=document.getElementById('kept');
   navigator.serviceWorker.addEventListener('message',e=>{kept.textContent=e.data==='kept'?'✓ נשמר בטלפון. אפשר לפתוח שוב גם בלי אינטרנט.':''});
-  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{kept.textContent='שומר את הסרטון בטלפון…';r.active.postMessage('keep')}).catch(()=>{});
+  const keep=()=>navigator.serviceWorker.ready.then(r=>{kept.textContent='שומר את הסרטון בטלפון…';r.active.postMessage('keep')});
+  navigator.serviceWorker.addEventListener('controllerchange',keep);
+  navigator.serviceWorker.register('sw.js').then(keep).catch(()=>{});
 }
 }</script></body></html>
