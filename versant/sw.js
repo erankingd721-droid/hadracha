@@ -1,4 +1,4 @@
-const BOX='training-versant-1',FILES=['./','rubik.ttf','heebo.ttf','poster.jpg','video.mp4'];
+const BOX='training-versant-2',FILES=['./','rubik.ttf','heebo.ttf','poster.jpg','video.mp4'];
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   for(const k of await caches.keys())if(k.startsWith('training-versant-')&&k!==BOX)await caches.delete(k);

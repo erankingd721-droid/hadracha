@@ -63,7 +63,7 @@ li{scroll-margin-top:calc(100vw*9/16)}
 <li data-t="57.6"><div class="n">6<button type="button" aria-label="לראות את שלב 6 בסרטון"></button></div><h3>הוצאת הנייר<b>שימו לב</b></h3><p>מזיזים את הידיות הירוקות, ומוציאים את כל הנייר, גם חתיכות קטנות. לא נוגעים באזור שמסומן כחם. בסוף מחזירים הכול למקום, וסוגרים את הדלתות.</p></li>
 <li data-t="70.0"><div class="n">7<button type="button" aria-label="לראות את שלב 7 בסרטון"></button></div><h3>הנייר לא יוצא?<b>שימו לב</b></h3><p>הנייר לא יוצא? לא מושכים בכוח, ואומרים מיד למפקד.</p></li>
 </ol></main>
-<footer>לפי ספר ההדרכה של Versant 4100<br><span id="kept" role="status"></span></footer>
+<footer>לפי ספר ההדרכה של Versant 4100<br>© 2026 ערן. כל הזכויות שמורות.<br><span id="kept" role="status"></span></footer>
 <script>{
 document.body.classList.remove('js-off');
 const v=document.querySelector('video'),steps=[...document.querySelectorAll('li')];
@@ -84,6 +84,8 @@ steps.forEach((s,i)=>s.addEventListener('click',()=>{
 if('serviceWorker' in navigator){
   const kept=document.getElementById('kept');
   navigator.serviceWorker.addEventListener('message',e=>{kept.textContent=e.data==='kept'?'✓ נשמר בטלפון. אפשר לפתוח שוב גם בלי אינטרנט.':''});
-  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{kept.textContent='שומר את הסרטון בטלפון…';r.active.postMessage('keep')}).catch(()=>{});
+  const keep=()=>navigator.serviceWorker.ready.then(r=>{kept.textContent='שומר את הסרטון בטלפון…';r.active.postMessage('keep')});
+  navigator.serviceWorker.addEventListener('controllerchange',keep);
+  navigator.serviceWorker.register('sw.js').then(keep).catch(()=>{});
 }
 }</script></body></html>
