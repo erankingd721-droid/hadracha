@@ -1,11 +1,12 @@
-const BOX='training-guillotine-2',FILES=['./','rubik.ttf','heebo.ttf','poster.jpg','video.mp4'];
-self.addEventListener('install',()=>self.skipWaiting());
+const BOX='training-guillotine-3',FILES=['./','rubik.ttf','heebo.ttf','poster.jpg','video.mp4'];
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   for(const k of await caches.keys())if(k.startsWith('training-guillotine-')&&k!==BOX)await caches.delete(k);
   await self.clients.claim()})()));
 let work;
 const keep=async()=>{const box=await caches.open(BOX);
   for(const f of FILES)if(!await box.match(f))await box.add(new Request(f,{cache:'no-cache'}))};
+// A new version is fetched whole before it takes over, so a phone that kept the old one always has a film that works.
+self.addEventListener('install',e=>e.waitUntil(keep().then(()=>self.skipWaiting())));
 self.addEventListener('message',e=>{if(e.data!=='keep')return;
   work=work||keep().finally(()=>{work=null});
   e.waitUntil(work.then(()=>e.source.postMessage('kept'),()=>e.source.postMessage('failed')))});
@@ -18,7 +19,7 @@ self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);
   if(q.method!=='GET'||u.origin!==location.origin)return;
   e.respondWith((async()=>{const box=await caches.open(BOX);
     if(q.mode==='navigate'){                       // the page itself: newest when there is a connection, the kept one when not
-      try{const r=await fetch(q);if(r.ok)await box.put('./',r.clone());return r}catch{return await box.match('./')||Response.error()}}
+      try{const r=await fetch(q.url,{cache:'no-cache'});if(r.ok)await box.put('./',r.clone());return r}catch{return await box.match('./')||Response.error()}}
     const have=await box.match(q.url);
     if(!have)return fetch(q);
     const range=q.headers.get('range');return range?part(have,range):have})())});

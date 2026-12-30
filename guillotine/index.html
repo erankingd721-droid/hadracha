@@ -85,8 +85,9 @@ steps.forEach((s,i)=>s.addEventListener('click',()=>{
 if('serviceWorker' in navigator){
   const kept=document.getElementById('kept');
   navigator.serviceWorker.addEventListener('message',e=>{kept.textContent=e.data==='kept'?'✓ נשמר בטלפון. אפשר לפתוח שוב גם בלי אינטרנט.':''});
-  const keep=()=>navigator.serviceWorker.ready.then(r=>{kept.textContent='שומר את הסרטון בטלפון…';r.active.postMessage('keep')});
+  const keep=()=>navigator.serviceWorker.ready.then(r=>r.active.postMessage('keep'));
   navigator.serviceWorker.addEventListener('controllerchange',keep);
+  kept.textContent='שומר את הסרטון בטלפון…';
   navigator.serviceWorker.register('sw.js').then(keep).catch(()=>{});
 }
 }</script></body></html>
