@@ -63,7 +63,7 @@ li{scroll-margin-top:calc(100vw*9/16)}
 <li data-t="61.7"><div class="n">6<button type="button" aria-label="לראות את שלב 6 בסרטון"></button></div><h3>אחרי כל חירור</h3><p>מחכים שהשולחן יירד, מרימים את מכסה הזכוכית, ומוציאים את הנייר. יש עוד דפים? מכניסים אותם, סוגרים את הזכוכית, וממשיכים. גם בפק"ע, אחרי כל חירור, מרימים את הזכוכית.</p></li>
 <li data-t="76.3"><div class="n">7<button type="button" aria-label="לראות את שלב 7 בסרטון"></button></div><h3>סיום<b>שימו לב</b></h3><p>סיימתם? מכבים במתג הראשי. תיקונים עושה רק טכנאי מוסמך, כשהמכונה מנותקת מהחשמל.</p></li>
 </ol></main>
-<footer>הדרכה פנימית. פרטים נוספים במדריך היצרן<br><span id="kept" role="status"></span></footer>
+<footer>הדרכה פנימית. פרטים נוספים במדריך היצרן<br>© 2026 ערן. כל הזכויות שמורות.<br><span id="kept" role="status"></span></footer>
 <script>{
 document.body.classList.remove('js-off');
 const v=document.querySelector('video'),steps=[...document.querySelectorAll('li')];
@@ -84,6 +84,8 @@ steps.forEach((s,i)=>s.addEventListener('click',()=>{
 if('serviceWorker' in navigator){
   const kept=document.getElementById('kept');
   navigator.serviceWorker.addEventListener('message',e=>{kept.textContent=e.data==='kept'?'✓ נשמר בטלפון. אפשר לפתוח שוב גם בלי אינטרנט.':''});
-  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{kept.textContent='שומר את הסרטון בטלפון…';r.active.postMessage('keep')}).catch(()=>{});
+  const keep=()=>navigator.serviceWorker.ready.then(r=>{kept.textContent='שומר את הסרטון בטלפון…';r.active.postMessage('keep')});
+  navigator.serviceWorker.addEventListener('controllerchange',keep);
+  navigator.serviceWorker.register('sw.js').then(keep).catch(()=>{});
 }
 }</script></body></html>
